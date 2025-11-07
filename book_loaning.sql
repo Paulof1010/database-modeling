@@ -1,0 +1,24 @@
+DROP DATABASE IF EXISTS book_loaning;
+CREATE DATABASE book_loaning;
+\c book_loaning;
+
+CREATE TABLE books(
+Name VARCHAR(25) NOT NULL UNIQUE PRIMARY KEY,
+Author VARCHAR (25) NOT NULL,
+Year INTEGER NOT NULL,
+Company VARCHAR(25) NOT NULL
+);
+
+CREATE TABLE users(
+Name VARCHAR(15) NOT NULL PRIMARY KEY,
+loan_id INTEGER NOT NULL UNIQUE
+);
+
+CREATE TABLE loans(
+user_name CHAR(15) NOT NULL,
+book_name VARCHAR(25) NOT NULL,
+Id SERIAL UNIQUE,
+PRIMARY KEY (user_name, book_name),
+FOREIGN KEY (user_name) REFERENCES users(name),
+FOREIGN KEY (book_name) REFERENCES books(name)
+);
